@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Objects from "../components/Objects.astro";
+import Owners from "../components/Owners.astro";
+import Investors from "../components/Investors.astro";
+import Trust from "../components/Trust.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { OFFICES } from "../data/home";
+
+const title = "Агентство преміальної нерухомості в Києві | T.H.E. Capital";
+const description = "Купівля, оренда, продаж і інвестиції в нерухомість Києва з 2018 року. Ціни каталогу, юридичний супровід, офіси в Києві. +380 73 531 93 64";
+// Phone in markup — the demo number until the client decides on the main one (W-UX-R05).
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  name: "T.H.E. Capital",
+  foundingDate: "2018",
+  founder: { "@type": "Person", name: "Костянтин Писаренко" },
+  telephone: "+380735319364",
+  areaServed: "Київ",
+  address: OFFICES.map((o) => ({ "@type": "PostalAddress", streetAddress: o.address, addressLocality: "Київ", addressCountry: "UA" })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="W-SEO-R02" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Objects />
+  <Owners />
+  <Investors />
+  <Trust />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/home.ts";
+</script>

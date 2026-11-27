@@ -1,0 +1,82 @@
+---
+// Signature: logarithmic market scale of Kyiv with real lots (concept.md §5 «Signature»).
+// variant "full" — #objects (labelled lots), "compact" — hero line without lot labels.
+import { STATS, LOTS, logPos, money, priceLabel, NBSP, type Market } from "../data/home";
+interface Props { market: Market; variant?: "full" | "compact"; class?: string; }
+const { market, variant = "full", class: cls } = Astro.props;
+const s = STATS[market];
+const lots = LOTS.filter((l) => l.market === market).sort((a, b) => a.price - b.price);
+const unit = s.unit;
+const medianX = logPos(s.median, s.min, s.max);
+const rows = variant === "full" ? lots.length : 0;
+---
+<figure class:list={["scale", `scale--${variant}`, `scale--${market}`, cls]} data-scale data-market={market} style={`--rows:${rows}`}>
+  {variant === "compact" && (
+    <figcaption class="scale__head">
+      <span class="scale__title">{s.title}</span>
+      <span class="scale__range num">від {money(s.min)}{NBSP}$ до {money(s.max)}{NBSP}{unit}</span>
+    </figcaption>
+  )}
+  <div class="scale__plot">
+    <div class="scale__line" aria-hidden="true"></div>
+    <span class="scale__median" style={`--x:${medianX.toFixed(4)}`} aria-hidden="true"><span class="scale__median-tick"></span></span>
+    {lots.map((lot, i) => {
+      const x = logPos(lot.price, s.min, s.max);
+      const row = i; // cheapest on top: a leader never crosses a label to its left
+      return (
+        <span class="scale__pos" style={`--x:${x.toFixed(4)};--i:${i};--row:${row}`} data-pos={i}>
+          {variant === "full" && <span class="scale__label num" aria-hidden="true" data-lot={lot.id}>{priceLabel(lot)}</span>}
+          {variant === "full" && <span class="scale__leader" aria-hidden="true"></span>}
+          <a class="scale__dot" href={`#lot-${lot.id}`} data-lot={lot.id} data-tab={market}>
+            <span class="visually-hidden">{priceLabel(lot)}, {lot.complex}: до картки об'єкта</span>
+          </a>
+        </span>
+      );
+    })}
+  </div>
+  <div class="scale__axis num" aria-hidden="true">
+    <span class="scale__min">{money(s.min)}{NBSP}$</span>
+    <span class="scale__max">{money(s.max)}{NBSP}{unit}</span>
+  </div>
+  <p class="scale__median-label num" style={`--x:${medianX.toFixed(4)}`}>медіана {money(s.median)}{NBSP}{unit}</p>
+  <p class="visually-hidden">{s.title}: {s.count} {s.countWord}, ціни від {money(s.min)} до {money(s.max)} {unit}, медіана {money(s.median)} {unit}.</p>
+</figure>
+
+<style>
+  .scale { --dot: 12px; --row-h: 26px; --track: 1px; margin: 0; position: relative; }
+  .scale__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4); margin-bottom: var(--s-3); font-size: var(--fs-14); }
+  .scale__title { font-weight: var(--fw-strong); }
+  .scale__range { color: var(--color-text-muted); }
+  .scale__plot { position: relative; height: calc(var(--rows) * var(--row-h) + 24px); container-type: inline-size; }
+  .scale__line { position: absolute; left: 0; right: 0; bottom: 12px; height: var(--track); background: var(--color-border-strong); transform-origin: 0 50%; transition: transform 700ms var(--ease-out); }
+  .scale__median { position: absolute; left: 0; width: 0; bottom: 0; height: 24px; transform: translateX(calc(var(--x) * 100cqw)); pointer-events: none; }
+  .scale__median-tick { position: absolute; left: -1px; bottom: 2px; width: 2px; height: 20px; background: var(--color-text); transition: opacity 400ms var(--ease-out) 500ms; }
+  .scale__pos { position: absolute; left: 0; width: 0; top: 0; bottom: 0; pointer-events: none; transform: translateX(calc(var(--x) * 100cqw)); transition: transform 700ms var(--ease-out), opacity 400ms var(--ease-out); transition-delay: calc(var(--i) * 40ms); }
+  .scale__dot { position: absolute; left: calc(var(--dot) / -2 - 6px); bottom: calc(12px - var(--dot) / 2 - 6px); width: calc(var(--dot) + 12px); height: calc(var(--dot) + 12px); pointer-events: auto; border-radius: 50%; display: grid; place-items: center; }
+  .scale__dot::before { content: ""; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--color-accent-ink); transition: transform var(--dur-hover) var(--ease-out), background-color var(--dur-hover) var(--ease-out); }
+  .scale--rent .scale__dot::before { background: var(--color-text); }
+  .scale__label { position: absolute; left: 0; top: calc(var(--row) * var(--row-h)); padding-left: var(--s-2); font-size: var(--fs-14); line-height: var(--row-h); white-space: nowrap; color: var(--color-text-muted); transition: color var(--dur-hover) var(--ease-out); }
+  .scale__leader { position: absolute; left: 0; width: 1px; top: calc(var(--row) * var(--row-h) + 6px); bottom: 12px; background: var(--color-border-strong); }
+  .scale__axis { display: flex; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-2); font-size: var(--fs-14); color: var(--color-text-muted); }
+  .scale__median-label { position: relative; width: max-content; margin-top: var(--s-1); font-size: var(--fs-14); color: var(--color-text); left: calc(var(--x) * 100%); transform: translateX(-50%); }
+
+  /* Effect 3: card <-> dot */
+  .scale__dot:hover::before, .scale__dot:focus-visible::before, :global(.is-hot) > .scale__dot::before { transform: scale(1.6); }
+  .scale__pos:global(.is-hot) .scale__label { color: var(--color-text); font-weight: var(--fw-strong); }
+  .scale__pos:global(.is-hot) .scale__leader { background: var(--color-text); }
+  .scale__dot:focus-visible { outline-offset: 2px; }
+
+  /* Effect 1: dots take their places, the line is drawn (JS adds .is-in once in view) */
+  /* hidden start state lives in global.css under .js (Floor 7) */
+  .scale:global(.no-anim) .scale__pos, .scale:global(.no-anim) .scale__line { transition: none; }
+
+  @media (max-width: 767px) {
+    .scale__pos, .scale__line { transition-duration: 500ms; }
+    .scale__pos { transition-delay: calc(var(--i) * 30ms); }
+    .scale__dot:hover::before { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scale__pos, .scale__line, .scale__median-tick, .scale__dot::before { transition: none; }
+    .scale__dot:hover::before, .scale__dot:focus-visible::before, :global(.is-hot) > .scale__dot::before { transform: none; background: var(--color-text); }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import Icon from "./Icon.astro";
+import { PHONE, TELEGRAM, OFFICES, NOTE_FORM } from "../data/home";
+const needs = ["Купити", "Орендувати", "Продати", "Здати", "Інвестувати"];
+const channels = ["Дзвінок", "Telegram"];
+---
+<section id="contacts" class="section contacts on-primary" data-rec="S-R006" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__main">
+      <h2 id="contacts-title">Номер, канали і чотири офіси</h2>
+      <a class="bigphone num" href={PHONE.href}>{PHONE.label}</a>
+      <p class="muted">Кол-центр агентства</p>
+      <a class="btn btn--primary contacts__cta" href={PHONE.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+      <ul class="contacts__tg">
+        <li><a class="icon-link" href={TELEGRAM.sale.href} target="_blank" rel="noopener"><Icon name="telegram" />{TELEGRAM.sale.label}<span class="visually-hidden">, канал з об'єктами продажу</span></a></li>
+        <li><a class="icon-link" href={TELEGRAM.rent.href} target="_blank" rel="noopener"><Icon name="telegram" />{TELEGRAM.rent.label}<span class="visually-hidden">, канал з об'єктами оренди</span></a></li>
+      </ul>
+    </div>
+
+    <div class="offices">
+      <h3 class="offices__title">Офіси в Києві</h3>
+      <ul class="offices__list">
+        {OFFICES.map((o) => (
+          <li class="office">
+            <div>
+              <p class="office__name">T.H.E. Capital, {o.name}</p>
+              <p class="office__addr muted">м. Київ, {o.address}</p>
+            </div>
+            <a class="icon-link office__route" href={o.map} target="_blank" rel="noopener"><Icon name="route" />Маршрут<span class="visually-hidden"> до офісу {o.name} (карта відкриється в новій вкладці)</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <form class="request" aria-labelledby="request-title" aria-describedby="request-note" data-rec="W-UX-R06,W-UX-R10" onsubmit="return false" novalidate>
+      <h3 id="request-title" class="request__title">Запит експерту</h3>
+      <div class="field">
+        <label for="req-name">Ім'я</label>
+        <input id="req-name" name="name" type="text" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="req-phone">Телефон</label>
+        <input id="req-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" />
+      </div>
+      <fieldset class="chips">
+        <legend>Що потрібно</legend>
+        <div class="chips__row">
+          {needs.map((n, i) => <label class="chip"><input type="radio" name="need" value={n} checked={i === 0} /><span>{n}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset class="chips">
+        <legend>Як зв'язатися</legend>
+        <div class="chips__row">
+          {channels.map((n, i) => <label class="chip"><input type="radio" name="channel" value={n} checked={i === 0} /><span>{n}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="request__send">
+        <button type="button" class="btn request__btn" aria-disabled="true" aria-describedby="request-note">Надіслати</button>
+        <p id="request-note" class="request__note">{NOTE_FORM}. Зараз швидше зателефонувати: <a class="link num" href={PHONE.href}>{PHONE.label}</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contacts__grid { display: grid; gap: var(--s-7); }
+  .contacts__main { display: grid; gap: var(--s-4); justify-items: start; align-content: start; min-width: 0; }
+  .contacts__main h2 { margin-bottom: var(--s-4); text-wrap: balance; }
+  .bigphone { font: var(--fw-display) min(var(--fs-88), 10.4vw)/1 var(--font-display); letter-spacing: -0.02em; color: var(--color-on-primary); text-decoration: none; white-space: nowrap; max-width: 100%; }
+  .bigphone:hover { color: var(--color-accent); }
+  .contacts__cta { margin-top: var(--s-2); }
+  .contacts__tg { list-style: none; display: grid; }
+
+  .offices { display: grid; gap: var(--s-4); align-content: start; }
+  .offices__title { font-size: var(--fs-32); }
+  .offices__list { list-style: none; border-top: 1px solid var(--color-border-on-primary); }
+  .office { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-4); padding-block: var(--s-4); border-bottom: 1px solid var(--color-border-on-primary); }
+  .office__name { font-weight: var(--fw-strong); }
+  .office__addr { font-size: var(--fs-14); }
+
+  .request { display: grid; gap: var(--s-5); padding: var(--s-5); border: 1px solid var(--color-border-on-primary); border-radius: var(--radius); }
+  .request__title { font-size: var(--fs-32); }
+  .field { display: grid; gap: var(--s-2); }
+  .field label, .chips legend { font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .field input { min-height: 52px; padding: 0 var(--s-4); border: 1px solid var(--color-on-primary-muted); border-radius: var(--radius); background: var(--color-primary); color: var(--color-on-primary); font: var(--fw-body) var(--fs-17)/1.2 var(--font-body); }
+  .field input::placeholder { color: var(--color-on-primary-muted); }
+  .field input:hover { border-color: var(--color-on-primary); }
+  .chips { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .chips legend { padding: 0; margin-bottom: var(--s-2); }
+  .chips__row { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .chip { position: relative; display: inline-flex; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--color-on-primary-muted); border-radius: var(--radius); font-size: var(--fs-14); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .chip:hover span { border-color: var(--color-on-primary); }
+  .chip input:checked + span { background: var(--color-on-primary); color: var(--color-primary); border-color: var(--color-on-primary); }
+  .chip input:focus-visible + span { outline: 2px solid var(--color-focus-on-dark); outline-offset: 2px; }
+  .request__send { display: grid; gap: var(--s-3); justify-items: start; }
+  .request__btn { background: transparent; color: var(--color-on-primary-muted); border: 1px dashed var(--color-on-primary-muted); cursor: not-allowed; }
+  .request__btn:active { transform: none; }
+  .request__note { font-size: var(--fs-14); color: var(--color-on-primary-muted); max-width: 44ch; }
+  .request__note .link { color: var(--color-on-primary); }
+
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: var(--s-8); }
+    .contacts__main { grid-column: 1 / span 7; }
+    .offices { grid-column: 8 / span 5; padding-top: var(--s-2); }
+    .request { grid-column: 1 / span 7; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+    .request__title, .chips, .request__send { grid-column: 1 / -1; }
+  }
+</style>

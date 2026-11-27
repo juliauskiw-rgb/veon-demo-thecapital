@@ -1,0 +1,67 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { type Lot, priceLabel, roomsLabel, NBSP, NOTE_SECTION, DATA_DATE } from "../data/home";
+interface Props { lot: Lot; big?: boolean; }
+const { lot, big = false } = Astro.props;
+const img = lot.image;
+---
+<article class:list={["lot", { "lot--big": big, "lot--photo": !!img }]} id={`lot-${lot.id}`} data-lot={lot.id} tabindex="-1">
+  {img && (
+    <figure class="lot__media">
+      <div class="lot__img">
+        <img
+          src={`/img/${img.base}-960.webp`}
+          srcset={`/img/${img.base}-480.webp 480w, /img/${img.base}-960.webp 960w, /img/${img.base}-1280.webp 1280w`}
+          sizes="(min-width: 1024px) 46vw, (min-width: 768px) 90vw, 100vw"
+          width="1280" height="960" alt={img.alt} loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="caption lot__caption">{img.caption}</figcaption>
+    </figure>
+  )}
+  <div class="lot__body">
+    <h3 class="lot__price num">{priceLabel(lot)}<span class="visually-hidden">, {lot.complex}</span></h3>
+    <p class="lot__place">
+      <span class="lot__complex">{lot.complex}</span>
+      <span class="lot__district">{lot.district}{lot.address && <>, {lot.address}</>}</span>
+    </p>
+    <dl class="lot__params num">
+      <div><dt>Площа</dt><dd>{lot.area}{NBSP}м²</dd></div>
+      {lot.rooms && <div><dt>Кімнати</dt><dd>{roomsLabel(lot.rooms)}</dd></div>}
+      <div><dt>Поверх</dt><dd>{lot.floor}</dd></div>
+      {lot.metro && <div><dt>Метро</dt><dd>{lot.metro}</dd></div>}
+    </dl>
+    <div class="lot__foot">
+      <FutureLink note={NOTE_SECTION} class="lot__more">Детальніше про об'єкт</FutureLink>
+      <span class="caption num">станом на {DATA_DATE}</span>
+    </div>
+  </div>
+</article>
+
+<style>
+  .lot { position: relative; display: flex; flex-direction: column; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); transition: border-color var(--dur-hover) var(--ease-out); outline-offset: 2px; }
+  .lot:global(.is-hot), .lot:hover { border-color: var(--color-text); }
+  .lot__media { margin: 0; }
+  .lot__img { aspect-ratio: 4 / 3; overflow: hidden; }
+  .lot__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
+  .lot:global(.is-hot) .lot__img img, .lot:hover .lot__img img { transform: scale(1.03); }
+  .lot__caption { padding: var(--s-2) var(--s-5) 0; }
+  .lot__body { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-5); flex: 1; }
+  .lot__price { font-size: var(--fs-32); letter-spacing: -0.01em; }
+  .lot--big .lot__price { font-size: var(--fs-48); }
+  .lot__place { display: grid; gap: 2px; }
+  .lot__complex { font-weight: var(--fw-strong); }
+  .lot__district { color: var(--color-text-muted); font-size: var(--fs-14); }
+  .lot__params { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--color-border); }
+  .lot__params div { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) 0; border-bottom: 1px solid var(--color-border); font-size: var(--fs-14); }
+  .lot__params dt { color: var(--color-text-muted); }
+  .lot__params dd { margin: 0; text-align: right; }
+  .lot__foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); font-size: var(--fs-14); }
+  @media (max-width: 639px) {
+    .lot__body { gap: var(--s-3); padding: var(--s-4); }
+    .lot__caption { padding-inline: var(--s-4); }
+    .lot__params { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); border-top: 0; }
+    .lot__params div { display: grid; gap: 0; justify-content: start; padding: var(--s-2) 0; border-top: 1px solid var(--color-border); border-bottom: 0; }
+    .lot__params dd { text-align: left; font-size: var(--fs-17); }
+  }
+  @media (prefers-reduced-motion: reduce) { .lot__img img { transition: none; } .lot:global(.is-hot) .lot__img img, .lot:hover .lot__img img { transform: none; } }
+</style>

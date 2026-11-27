@@ -1,0 +1,120 @@
+---
+import MarketScale from "./MarketScale.astro";
+import LotCard from "./LotCard.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { STATS, LOTS, TELEGRAM, PHONE, CATEGORIES, money, NBSP, NOTE_SECTION, DATA_DATE, type Market } from "../data/home";
+const markets: Market[] = ["sale", "rent"];
+const allLabel = { sale: "Весь каталог продажу", rent: "Весь каталог оренди" };
+---
+<section id="objects" class="section objects" data-rec="W-UX-R04,S-R008" aria-labelledby="objects-title">
+  <div class="container">
+    <div class="objects__head">
+      <h2 id="objects-title">Ціни Києва станом на&nbsp;{DATA_DATE}</h2>
+      <p class="lead muted objects__lead">Реальні пропозиції з каталогу агентства: ціна, район, площа і поверх, без «ціни за запитом».</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Тип угоди">
+      {markets.map((m, i) => (
+        <button class="tabs__btn" type="button" role="tab" id={`tab-${m}`} aria-controls={`panel-${m}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? "0" : "-1"} data-tab={m}>
+          {STATS[m].title}<span class="tabs__count num">{STATS[m].count}</span>
+        </button>
+      ))}
+    </div>
+
+    {markets.map((m, i) => {
+      const s = STATS[m];
+      const lots = LOTS.filter((l) => l.market === m);
+      return (
+        <div class:list={["panel", `panel--${m}`, { "is-active": i === 0 }]} id={`panel-${m}`} role="tabpanel" aria-labelledby={`tab-${m}`} data-panel={m}>
+          <h3 class="panel__nojs">{s.title}</h3>
+          <dl class="stats num">
+            <div><dt>Об'єктів у каталозі</dt><dd>{s.count}</dd></div>
+            <div><dt>Діапазон цін</dt><dd>від {money(s.min)} до {money(s.max)}{NBSP}{s.unit}</dd></div>
+            <div><dt>Медіана ціни</dt><dd>{money(s.median)}{NBSP}{s.unit}</dd></div>
+            <div><dt>Медіана за м²</dt><dd>{money(s.medianM2)}{NBSP}$</dd></div>
+          </dl>
+          <MarketScale market={m} class="panel__scale" />
+          <div class:list={["lots", `lots--${m}`]}>
+            {lots.map((lot, j) => <LotCard lot={lot} big={m === "sale" && j === 0} />)}
+          </div>
+          <div class="panel__all">
+            <FutureLink note={NOTE_SECTION}>{`${allLabel[m]}, ${s.count} ${s.countWord}`}</FutureLink>
+          </div>
+          <div class="ask">
+            <p class="ask__text">Опишіть запит експерту: підберемо з бази, зокрема із закритої бази ексклюзивних об'єктів.</p>
+            <div class="ask__actions">
+              <a class="btn btn--primary" href={PHONE.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+              <a class="icon-link" href={TELEGRAM[m].href} target="_blank" rel="noopener"><Icon name="telegram" />{TELEGRAM[m].label}<span class="visually-hidden">, канал з об'єктами {m === "sale" ? "продажу" : "оренди"}</span></a>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+
+    <div class="cats">
+      <p class="caption">Інші категорії каталогу</p>
+      <ul class="flinks">
+        {CATEGORIES.map((c) => <li><FutureLink note={NOTE_SECTION}>{c}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .objects { border-top: 1px solid var(--color-border); }
+  .objects__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .objects__lead { max-width: 44ch; }
+  @media (min-width: 1024px) {
+    .objects__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+    .objects__head h2 { grid-column: 1 / span 7; }
+    .objects__lead { grid-column: 8 / span 5; }
+  }
+
+  /* Tabs (only with JS; without it both panels are shown one after another) */
+  .tabs { display: flex; gap: clamp(16px, 6vw, 40px); border-bottom: 1px solid var(--color-border); margin-bottom: var(--s-6); }
+  :global(html:not(.js)) .tabs { display: none; }
+  .tabs__btn { white-space: nowrap; position: relative; display: inline-flex; align-items: baseline; gap: var(--s-2); min-height: 52px; padding: 0; background: none; border: 0; color: var(--color-text-muted); font: var(--fw-display) var(--fs-32)/1.1 var(--font-display); cursor: pointer; }
+  .tabs__btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 350ms var(--ease-out); }
+  .tabs__btn[aria-selected="true"] { color: var(--color-text); }
+  .tabs__btn[aria-selected="true"]::after { transform: scaleX(1); }
+  .tabs__btn:hover { color: var(--color-text); }
+  .tabs__count { font: var(--fw-body) var(--fs-14)/1 var(--font-body); color: var(--color-text-muted); }
+
+  .panel__nojs { font-size: var(--fs-32); margin-bottom: var(--s-5); }
+  :global(.js) .panel__nojs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :global(.js) .panel:not(.is-active) { display: none; }
+  :global(html:not(.js)) .panel + .panel { margin-top: var(--s-8); }
+
+  /* Effect 2: cards change through opacity + 8 px */
+  .panel.is-entering .lot { opacity: 0; transform: translateY(8px); }
+  .panel .lot { transition: opacity 350ms var(--ease-out), transform 350ms var(--ease-out), border-color var(--dur-hover) var(--ease-out); }
+  @media (max-width: 767px) { .panel .lot { transition-duration: 250ms; } }
+
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--gap); margin: 0 0 var(--s-6); }
+  .stats div { display: grid; gap: 2px; align-content: start; }
+  .stats dt { font-size: var(--fs-14); color: var(--color-text-muted); }
+  .stats dd { margin: 0; font: var(--fw-display) var(--fs-22)/1.2 var(--font-display); }
+  @media (min-width: 1024px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .panel :global(.panel__scale) { margin-bottom: var(--s-7); }
+
+  .lots { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+  @media (min-width: 640px) { .lots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lots--sale > :global(.lot--big) { grid-column: 1 / -1; } }
+  @media (min-width: 1024px) {
+    .lots--sale { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: auto; }
+    .lots--sale > :global(.lot--big) { grid-column: 1 / span 6; grid-row: 1 / span 2; }
+    .lots--sale > :global(.lot:not(.lot--big)) { grid-column: span 3; }
+    .lots--rent { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .panel__all { margin-top: var(--s-5); }
+  .ask { display: grid; gap: var(--s-5); margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--color-border); }
+  .ask__text { font: var(--fw-display) var(--fs-32)/1.2 var(--font-display); max-width: 30ch; }
+  .ask__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+  @media (min-width: 1024px) { .ask { grid-template-columns: 7fr 5fr; align-items: end; } }
+
+  .cats { display: grid; gap: var(--s-2); margin-top: var(--s-7); }
+  @media (min-width: 1024px) { .cats { grid-template-columns: max-content 1fr; align-items: center; gap: var(--s-6); } }
+  @media (prefers-reduced-motion: reduce) { .panel.is-entering .lot { opacity: 1; transform: none; } .tabs__btn::after { transition: none; } }
+</style>

@@ -1,0 +1,136 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { NAV, PHONE, TELEGRAM, NOTE_LANG } from "../data/home";
+---
+<header class="site-header on-primary" data-rec="W-UX-R02">
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#hero" aria-label="T.H.E. Capital, на початок сторінки">
+      <img src="/img/logo.svg" alt="T.H.E. Capital" width="132" height="41" />
+    </a>
+    <nav class="site-header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="langs" role="group" aria-label="Мова сайту" data-rec="W-UX-R09">
+      <span class="langs__current" aria-current="true">UA</span>
+      <FutureLink note={NOTE_LANG} class="langs__item"><span lang="ru">RU</span></FutureLink>
+      <FutureLink note={NOTE_LANG} class="langs__item future-link--end"><span lang="en">EN</span></FutureLink>
+    </div>
+    <a class="btn btn--primary site-header__phone num" href={PHONE.href}>
+      <Icon name="phone" size={18} />
+      <span class="site-header__phone-text">{PHONE.label}</span>
+      <span class="visually-hidden site-header__phone-sr">Зателефонувати {PHONE.label}</span>
+    </a>
+    <button class="site-header__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
+      <Icon name="menu" size={22} />
+      <span>Меню</span>
+    </button>
+  </div>
+
+  <div class="mmenu on-primary" id="mobile-menu" hidden>
+    <div class="container mmenu__top">
+      <img src="/img/logo.svg" alt="" width="132" height="41" />
+      <button class="mmenu__close" type="button" aria-label="Закрити меню">
+        <Icon name="close" size={24} />
+        <span>Закрити</span>
+      </button>
+    </div>
+    <div class="container mmenu__body">
+      <nav aria-label="Розділи сторінки, меню">
+        <ul class="mmenu__nav">
+          {NAV.map((n) => <li><a href={n.href} data-close>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="mmenu__phone num" href={PHONE.href}>{PHONE.label}</a>
+      <ul class="mmenu__tg">
+        <li><a class="icon-link" href={TELEGRAM.sale.href} rel="noopener" target="_blank"><Icon name="telegram" />{TELEGRAM.sale.label}<span class="visually-hidden">, канал з об'єктами продажу</span></a></li>
+        <li><a class="icon-link" href={TELEGRAM.rent.href} rel="noopener" target="_blank"><Icon name="telegram" />{TELEGRAM.rent.label}<span class="visually-hidden">, канал з об'єктами оренди</span></a></li>
+      </ul>
+      <div class="langs langs--menu" role="group" aria-label="Мова сайту" data-rec="W-UX-R09">
+        <span class="langs__current" aria-current="true">UA</span>
+        <FutureLink note={NOTE_LANG} class="langs__item"><span lang="ru">RU</span></FutureLink>
+        <FutureLink note={NOTE_LANG} class="langs__item future-link--end"><span lang="en">EN</span></FutureLink>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--color-border-on-primary); }
+  .site-header__bar { display: flex; align-items: center; gap: var(--s-4); height: var(--header-h); }
+  .site-header__logo { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
+  .site-header__logo img { width: 112px; height: auto; }
+  .site-header__nav { display: none; }
+  .site-header__nav ul { display: flex; gap: var(--s-5); list-style: none; }
+  .site-header__nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--fs-14); text-decoration: none; color: var(--color-on-primary); background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 calc(100% - 10px); transition: background-size var(--dur-hover) var(--ease-out); }
+  .site-header__nav a:hover { background-size: 100% 1px; }
+  .langs { display: none; align-items: center; gap: var(--s-3); font-size: var(--fs-14); }
+  .langs__current { font-weight: var(--fw-strong); color: var(--color-accent); }
+  .langs :global(.langs__item) { color: var(--color-on-primary-muted); }
+  .site-header__phone { min-height: 44px; padding: 0 var(--s-3); font-size: var(--fs-14); }
+  .site-header__phone-text { display: none; }
+  .site-header__menu-btn { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-2); background: none; border: 0; color: var(--color-on-primary); font: var(--fw-strong) var(--fs-14)/1 var(--font-body); cursor: pointer; }
+  :global(html:not(.js)) .site-header__menu-btn { display: none; }
+
+  @media (min-width: 768px) {
+    .site-header__logo img { width: 132px; }
+    .site-header__phone-text { display: inline; }
+    .site-header__phone-sr { display: none; }
+    .site-header__phone { padding: 0 var(--s-4); }
+  }
+  @media (min-width: 1180px) {
+    .site-header__bar { gap: var(--s-6); }
+    .site-header__logo { margin-right: 0; }
+    .site-header__nav { display: block; margin-right: auto; }
+    .langs { display: inline-flex; }
+    .site-header__menu-btn { display: none; }
+  }
+
+  /* Mobile menu: full screen, green */
+  .mmenu { position: fixed; inset: 0; z-index: 60; overflow-y: auto; display: flex; flex-direction: column; }
+  .mmenu[hidden] { display: none; }
+  .mmenu__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); border-bottom: 1px solid var(--color-border-on-primary); }
+  .mmenu__top img { width: 112px; height: auto; }
+  .mmenu__close { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-2); background: none; border: 0; color: var(--color-on-primary); font: var(--fw-strong) var(--fs-14)/1 var(--font-body); cursor: pointer; }
+  .mmenu__body { display: grid; gap: var(--s-6); padding-block: var(--s-6) var(--s-7); }
+  .mmenu__nav { list-style: none; display: grid; }
+  .mmenu__nav a { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--color-border-on-primary); font: var(--fw-display) var(--fs-32)/1.1 var(--font-display); text-decoration: none; color: var(--color-on-primary); }
+  .mmenu__phone { font: var(--fw-display) var(--fs-32)/1.1 var(--font-display); color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; min-height: 44px; display: inline-flex; align-items: center; }
+  .mmenu__tg { list-style: none; display: grid; gap: var(--s-1); }
+  .langs--menu { display: inline-flex; font-size: var(--fs-17); gap: var(--s-5); }
+  @media (min-width: 1180px) { .mmenu { display: none !important; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".site-header__menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const closeBtn = menu?.querySelector<HTMLButtonElement>(".mmenu__close");
+  if (btn && menu && closeBtn) {
+    const open = () => {
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      document.documentElement.style.overflow = "hidden";
+      closeBtn.focus();
+    };
+    const close = (restore = true) => {
+      menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      document.documentElement.style.overflow = "";
+      if (restore) btn.focus();
+    };
+    btn.addEventListener("click", open);
+    closeBtn.addEventListener("click", () => close());
+    menu.querySelectorAll("[data-close]").forEach((a) => a.addEventListener("click", () => close(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) close(); });
+    // Keep Tab inside the open menu.
+    menu.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const items = [...menu.querySelectorAll<HTMLElement>("a[href], button, [tabindex='0']")].filter((el) => el.offsetParent !== null);
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+</script>

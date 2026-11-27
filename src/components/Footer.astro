@@ -1,0 +1,53 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { PHONE, TELEGRAM, NOTE_SECTION, NOTE_LANG, DATA_DATE } from "../data/home";
+const sitemap = ["Квартири", "Будинки", "Комерційна нерухомість", "Земельні ділянки", "Новобудови", "Про компанію", "Блог", "Кар'єра"];
+const legal = ["Умови використання", "Політика конфіденційності", "Правила cookie", "Політика скарг"];
+---
+<footer class="footer on-primary">
+  <div class="container footer__band footer__band--top">
+    <a href="#hero" class="footer__logo" aria-label="T.H.E. Capital, на початок сторінки"><img src="/img/logo.svg" alt="T.H.E. Capital" width="160" height="49" /></a>
+    <a class="footer__phone num" href={PHONE.href}><Icon name="phone" />{PHONE.label}</a>
+    <ul class="footer__tg">
+      <li><a class="icon-link" href={TELEGRAM.sale.href} target="_blank" rel="noopener"><Icon name="telegram" />{TELEGRAM.sale.label}<span class="visually-hidden">, канал з об'єктами продажу</span></a></li>
+      <li><a class="icon-link" href={TELEGRAM.rent.href} target="_blank" rel="noopener"><Icon name="telegram" />{TELEGRAM.rent.label}<span class="visually-hidden">, канал з об'єктами оренди</span></a></li>
+    </ul>
+    <div class="footer__langs" role="group" aria-label="Мова сайту" data-rec="W-UX-R09">
+      <span class="footer__lang-current" aria-current="true">UA</span>
+      <FutureLink note={NOTE_LANG}><span lang="ru">RU</span></FutureLink>
+      <FutureLink note={NOTE_LANG}><span lang="en">EN</span></FutureLink>
+    </div>
+  </div>
+  <div class="container footer__band footer__band--bottom">
+    <nav aria-label="Розділи сайту">
+      <ul class="flinks footer__links">
+        {sitemap.map((l) => <li><FutureLink note={NOTE_SECTION}>{l}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <ul class="flinks footer__legal">
+      {legal.map((l) => <li><FutureLink note={NOTE_SECTION}>{l}</FutureLink></li>)}
+    </ul>
+    <p class="caption footer__copy">© T.H.E. Capital™. Усі права захищені. Ціни й кількість об'єктів: каталог агентства станом на {DATA_DATE}.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--color-border-on-primary); font-size: var(--fs-14); }
+  .footer__band { display: grid; gap: var(--s-5); padding-block: var(--s-6); }
+  .footer__band--bottom { border-top: 1px solid var(--color-border-on-primary); padding-bottom: var(--s-7); }
+  .footer__logo { display: inline-flex; min-height: 44px; align-items: center; }
+  .footer__logo img { width: 160px; height: auto; }
+  .footer__phone { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font: var(--fw-display) var(--fs-22)/1.2 var(--font-display); color: var(--color-on-primary); text-decoration: none; }
+  .footer__phone:hover { color: var(--color-accent); }
+  .footer__tg { list-style: none; display: grid; }
+  .footer__langs { display: inline-flex; align-items: center; gap: var(--s-4); }
+  .footer__lang-current { font-weight: var(--fw-strong); color: var(--color-accent); }
+  .footer__links { font-size: var(--fs-17); }
+  .footer__legal { color: var(--color-on-primary-muted); }
+  .footer__copy { max-width: 70ch; }
+  @media (min-width: 1024px) {
+    .footer__band--top { grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--s-7); }
+    .footer__tg { grid-auto-flow: column; justify-content: start; gap: var(--s-6); }
+  }
+</style>

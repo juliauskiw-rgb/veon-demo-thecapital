@@ -1,0 +1,75 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { AWARDS, STANDARDS, PHONE, NOTE_SECTION } from "../data/home";
+---
+<section id="trust" class="section trust on-surface" data-rec="S-R007" aria-labelledby="trust-title">
+  <div class="container trust__grid">
+    <figure class="trust__photo">
+      <img src="/img/office-360.webp" srcset="/img/office-360.webp 360w, /img/office-599.webp 599w" sizes="(min-width: 1024px) 360px, 60vw" width="599" height="950" alt="Двоє співробітників T.H.E. Capital за ноутбуком в офісі агентства, на стіні логотип компанії" loading="lazy" decoding="async" />
+      <figcaption class="caption">Офіс T.H.E. Capital, фото компанії</figcaption>
+    </figure>
+
+    <div class="trust__main">
+      <h2 id="trust-title">Агентство Костянтина Писаренка з 2018 року</h2>
+      <p class="lead trust__lead">Агентство засноване у 2018 році Костянтином Писаренком, власником компанії, для якого нерухомість стала усвідомленим стратегічним напрямом, а не короткостроковим бізнесом.</p>
+
+      <div class="awards">
+        <h3 class="awards__title">Нагороди</h3>
+        <table class="awards__table">
+          <caption class="visually-hidden">Нагороди агентства: рік, премія, категорія</caption>
+          <thead><tr><th scope="col">Рік</th><th scope="col">Премія</th><th scope="col">Категорія</th></tr></thead>
+          <tbody>
+            {AWARDS.map((a) => (
+              <tr><td class="num awards__year">{a.year}</td><td>{a.org}</td><td lang={/[а-яіїєґ]/i.test(a.title) ? undefined : "en"}>{a.title}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="awards__marks">
+          <img src="/img/award-1.webp" width="315" height="200" alt="Знак нагороди з написом Best International Real Estate Agency, 2024–2025" loading="lazy" decoding="async" />
+          <img src="/img/award-3.webp" width="315" height="200" alt="Знак нагороди з написом Ukraine, Best Real Estate Agency, 2024–2025" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </div>
+
+    <ul class="standards">
+      {STANDARDS.map((s) => (
+        <li><span class="standards__word">{s.word}</span><span class="standards__text muted">{s.text}</span></li>
+      ))}
+    </ul>
+
+    <div class="trust__foot">
+      <a class="btn btn--ghost" href={PHONE.href}><Icon name="phone" /><span>Запитати експерта</span></a>
+      <FutureLink note={NOTE_SECTION}>Про компанію</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust__grid { display: grid; gap: var(--s-7); }
+  .trust__photo { margin: 0; display: grid; gap: var(--s-2); align-content: start; max-width: 360px; }
+  .trust__photo img { width: 100%; height: auto; }
+  .trust__main { display: grid; gap: var(--s-5); align-content: start; min-width: 0; }
+  .trust__lead { max-width: 46ch; }
+  .awards { display: grid; gap: var(--s-4); margin-top: var(--s-4); min-width: 0; }
+  .awards__title { font-size: var(--fs-32); }
+  .awards__table { width: 100%; border-collapse: collapse; font-size: var(--fs-14); }
+  .awards__table th { text-align: left; font-weight: var(--fw-strong); color: var(--color-text-muted); padding: 0 var(--s-4) var(--s-2) 0; border-bottom: 1px solid var(--color-text); }
+  .awards__table td { padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--color-border); vertical-align: top; overflow-wrap: anywhere; }
+  .awards__year { font: var(--fw-display) var(--fs-22)/1.1 var(--font-display); white-space: nowrap; }
+  .awards__marks { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-2); }
+  .awards__marks img { width: 168px; height: auto; }
+  .standards { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5) var(--gap); padding-top: var(--s-6); border-top: 1px solid var(--color-border-strong); }
+  .standards li { display: grid; gap: var(--s-1); }
+  .standards__word { font: var(--fw-display) var(--fs-32)/1.1 var(--font-display); overflow-wrap: break-word; min-width: 0; }
+  .standards__text { font-size: var(--fs-14); }
+  .trust__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+  @media (min-width: 640px) { .standards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    .trust__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .trust__photo { grid-column: 1 / span 4; }
+    .trust__main { grid-column: 6 / span 7; }
+    .standards { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .trust__foot { grid-column: 1 / -1; }
+  }
+</style>

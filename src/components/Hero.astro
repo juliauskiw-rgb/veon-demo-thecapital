@@ -1,0 +1,83 @@
+---
+import MarketScale from "./MarketScale.astro";
+import Icon from "./Icon.astro";
+import { PHONE, STATS, money, NBSP, DATA_DATE, PER_MONTH } from "../data/home";
+const entries = [
+  { href: "#objects", tab: "sale", title: "Купити", fact: `${STATS.sale.count} об'єкт, від ${money(STATS.sale.min)}${NBSP}$` },
+  { href: "#objects", tab: "rent", title: "Орендувати", fact: `${STATS.rent.count} об'єкт, від ${money(STATS.rent.min)}${NBSP}${PER_MONTH}` },
+  { href: "#owners", title: "Продати чи здати", fact: "6 кроків від оцінки до угоди" },
+  { href: "#investors", title: "Інвестувати", fact: "Новобудови Києва, Польща, ОАЕ, Іспанія" },
+];
+---
+<section id="hero" class="hero" data-rec="W-UX-R01,G-R01,W-SEO-R01">
+  <div class="container hero__inner">
+    <h1 class="hero__title"><span>Преміальна нерухомість</span> <span>Києва з 2018 року</span></h1>
+
+    <div class="hero__row">
+      <div class="hero__offer">
+        <p class="lead hero__lead">Купівля, оренда, продаж та інвестиції в нерухомість. Експерти супроводжують угоду на всіх етапах, з юридичною перевіркою документів.</p>
+        <a class="btn btn--primary hero__cta" href={PHONE.href}>
+          <Icon name="phone" />
+          <span>Зателефонувати <span class="num hero__cta-num">{PHONE.label}</span></span>
+        </a>
+      </div>
+      <div class="hero__scales" aria-label="Ринок Києва за даними каталогу" role="group">
+        <MarketScale market="sale" variant="compact" />
+        <MarketScale market="rent" variant="compact" />
+        <p class="caption hero__date">Дані каталогу T.H.E. Capital станом на {DATA_DATE}. Точки на шкалі: об'єкти з добірки нижче.</p>
+      </div>
+    </div>
+
+    <nav class="hero__entries" aria-label="Що вас цікавить" data-rec="W-UX-R07">
+      <ul>
+        {entries.map((e) => (
+          <li>
+            <a class="entry" href={e.href} data-tab={e.tab}>
+              <span class="entry__title">{e.title}</span>
+              <span class="entry__fact num">{e.fact}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="caption hero__date hero__date--mobile">Кількість і ціни: каталог станом на {DATA_DATE}.</p>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--s-6) var(--s-7); }
+  .hero__inner { display: grid; gap: var(--s-6); }
+  .hero__title { font-size: var(--fs-88); line-height: 1.04; }
+  .hero__title span { display: inline; }
+  .hero__row { display: grid; gap: var(--s-6); }
+  .hero__offer { display: grid; gap: var(--s-5); align-content: start; }
+  .hero__lead { color: var(--color-text-muted); max-width: 36ch; }
+  .hero__cta { width: 100%; }
+  .hero__cta-num { font-weight: var(--fw-body); display: none; }
+  @media (min-width: 480px) { .hero__cta-num { display: inline; } }
+  .hero__scales { display: none; }
+  .hero__entries ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--color-border); border: 1px solid var(--color-border); }
+  .entry { display: grid; align-content: start; gap: var(--s-1); min-height: 96px; height: 100%; padding: var(--s-4); background: var(--color-bg); color: var(--color-text); text-decoration: none; transition: background-color var(--dur-hover) var(--ease-out); }
+  .entry__title { font: var(--fw-display) var(--fs-22)/1.15 var(--font-display); font-size: clamp(1.25rem, 1.05rem + .7vw, 1.75rem); }
+  .entry__fact { font-size: var(--fs-14); line-height: 1.35; color: var(--color-text-muted); }
+  .entry:hover { background: var(--color-surface); }
+  .entry:hover .entry__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .entry:active { transform: scale(.99); }
+  .hero__date--mobile { margin-top: var(--s-3); }
+
+  @media (min-width: 768px) {
+    .hero { padding-block: var(--s-7) var(--s-7); }
+    .hero__cta { width: auto; justify-self: start; }
+    .hero__entries ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .entry { min-height: 112px; padding: var(--s-5); }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-block: var(--s-7) var(--s-6); }
+    .hero__inner { gap: var(--s-6); }
+    .hero__title span { display: block; }
+    .hero__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+    .hero__offer { grid-column: 1 / span 5; }
+    .hero__scales { display: grid; gap: var(--s-5); grid-column: 7 / span 6; padding-left: var(--s-5); border-left: 1px solid var(--color-border); }
+    .hero__date--mobile { display: none; }
+  }
+</style>

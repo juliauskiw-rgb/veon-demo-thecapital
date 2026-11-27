@@ -1,0 +1,58 @@
+/* Shared components of the T.H.E. Capital system: type, buttons, links, FutureLink, surfaces. Tokens only. */
+body { font-size: var(--fs-17); font-weight: var(--fw-body); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; margin: 0; font-family: var(--font-display); font-weight: var(--fw-display); letter-spacing: -0.02em; line-height: 1.08; }
+h2 { font-size: var(--fs-48); line-height: 1.06; }
+h3 { font-size: var(--fs-32); line-height: 1.12; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.lead { font-size: var(--fs-22); line-height: 1.45; }
+.muted { color: var(--color-text-muted); }
+.caption { font-size: var(--fs-14); line-height: 1.45; color: var(--color-text-muted); }
+.on-primary .caption, .on-primary .muted { color: var(--color-on-primary-muted); }
+
+.section { padding-block: var(--section-pad); }
+.on-primary { background: var(--color-primary); color: var(--color-on-primary); }
+.on-surface { background: var(--color-surface); }
+
+.grid-12 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+@media (min-width: 1024px) { .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+html { scrollbar-color: var(--color-border-strong) var(--color-bg); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3);
+  min-height: 52px; padding: 0 var(--s-5); border-radius: var(--radius); border: 1px solid transparent;
+  font: var(--fw-strong) var(--fs-17)/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn:active { transform: scale(.98); }
+.btn--primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn--primary:hover { background: var(--color-accent-hover); }
+.btn--ghost { border-color: var(--color-text); color: var(--color-text); background: transparent; }
+.btn--ghost:hover { background: var(--color-text); color: var(--color-bg); }
+.on-primary .btn--ghost { border-color: var(--color-on-primary); color: var(--color-on-primary); }
+.on-primary .btn--ghost:hover { background: var(--color-on-primary); color: var(--color-primary); }
+.btn .icon { flex: none; }
+.btn { white-space: nowrap; }
+
+/* Text link: 1 px underline, 2 px on hover */
+.link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; transition: text-decoration-thickness var(--dur-fast) var(--ease-out); }
+.link:hover { text-decoration-thickness: 2px; }
+.link-icon { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+
+/* FutureLink: a quiet dashed underline reads as a section, not as an error */
+.future-link { color: inherit; text-decoration: underline dashed 1px; text-underline-offset: .28em; text-decoration-color: var(--color-border-strong); min-height: 44px; }
+.on-primary .future-link { text-decoration-color: var(--color-on-primary-muted); }
+.future-link:hover { text-decoration-color: currentColor; }
+.future-link__note[aria-hidden="true"] { font-family: var(--font-body); font-weight: var(--fw-body); font-size: var(--fs-14); background: var(--color-text); color: var(--color-bg); }
+.on-primary .future-link__note[aria-hidden="true"] { background: var(--color-on-primary); color: var(--color-text); }
+
+/* Lists of FutureLinks */
+.flinks { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); list-style: none; }
+
+/* Telegram / route link rows */
+.icon-link { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.icon-link:hover { text-decoration-thickness: 2px; }

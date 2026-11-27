@@ -1,0 +1,68 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { OWNER_STEPS, MANAGEMENT, PHONE, NOTE_SECTION } from "../data/home";
+---
+<section id="owners" class="section owners on-primary" data-rec="W-UX-R07" aria-labelledby="owners-title">
+  <div class="container owners__grid">
+    <div class="owners__aside">
+      <div class="owners__sticky">
+        <h2 id="owners-title">Шість кроків від оцінки до угоди</h2>
+        <p class="lead owners__lead">Продамо або здамо вашу нерухомість у потрібні терміни з вашою мінімальною участю.</p>
+        <a class="btn btn--primary" href={PHONE.href}><Icon name="phone" /><span>Продати або здати</span></a>
+      </div>
+    </div>
+
+    <div class="owners__main">
+      <ol class="steps">
+        {OWNER_STEPS.map((s, i) => (
+          <li class:list={["step", { "step--key": s.key }]} data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <span class="step__n num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <div class="step__body">
+              <h3 class="step__title">{s.title}</h3>
+              <p class="step__text">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="manage">
+        <h3 class="manage__title">Управління орендою</h3>
+        <ul class="manage__list">
+          {MANAGEMENT.map((m) => <li>{m}</li>)}
+        </ul>
+        <ul class="flinks manage__links">
+          <li><FutureLink note={NOTE_SECTION}>Усе про послуги власникам</FutureLink></li>
+          <li><FutureLink note={NOTE_SECTION}>Управління нерухомістю</FutureLink></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .owners__grid { display: grid; gap: var(--s-7); }
+  .owners__sticky { display: grid; gap: var(--s-5); justify-items: start; }
+  .owners__lead { color: var(--color-on-primary-muted); max-width: 32ch; }
+  .steps { list-style: none; display: grid; border-top: 1px solid var(--color-border-on-primary); }
+  .step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-5); border-bottom: 1px solid var(--color-border-on-primary); }
+  .step__n { font: var(--fw-body) var(--fs-14)/1.9 var(--font-body); color: var(--color-on-primary-muted); }
+  .step__body { display: grid; gap: var(--s-2); }
+  .step__title { font-size: var(--fs-22); line-height: 1.25; letter-spacing: 0; }
+  .step__text { color: var(--color-on-primary-muted); max-width: 52ch; }
+  .step--key .step__title { font-size: var(--fs-32); }
+  .step--key .step__n { color: var(--color-accent); }
+  .manage { display: grid; gap: var(--s-4); margin-top: var(--s-7); }
+  .manage__title { font-size: var(--fs-32); }
+  .manage__list { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap); }
+  .manage__list li { padding-block: var(--s-3); border-bottom: 1px solid var(--color-border-on-primary); }
+  .manage__links { margin-top: var(--s-2); }
+  @media (min-width: 768px) { .manage__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    .owners__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .owners__aside { grid-column: 1 / span 5; }
+    .owners__sticky { position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+    .owners__main { grid-column: 7 / span 6; }
+    .step { grid-template-columns: 4rem minmax(0, 1fr); padding-block: var(--s-6); }
+  }
+</style>

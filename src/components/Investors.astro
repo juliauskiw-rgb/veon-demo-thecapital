@@ -1,0 +1,102 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { COMPLEXES, TIMELINE, PHONE, NOTE_SECTION } from "../data/home";
+---
+<section id="investors" class="section investors" data-rec="W-UX-R07" aria-labelledby="investors-title">
+  <div class="container">
+    <h2 id="investors-title" class="investors__title">Новобудови без комісії і ринки трьох країн</h2>
+    <div class="investors__grid">
+      <div class="investors__new">
+        <p class="zero"><span class="zero__num num">0&nbsp;%</span> <span class="zero__text">комісії за послуги з придбання квартир у новобудовах Києва</span></p>
+        <p class="muted investors__text">Підбираємо найкращі варіанти для життя та інвестицій у житлових комплексах Києва.</p>
+
+      </div>
+
+      <div class="investors__world">
+        <h3 class="world__title">Міжнародна присутність</h3>
+        <ol class="years">
+          {TIMELINE.map((t, i) => (
+            <li class="year" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+              <span class="year__num num">{t.year}</span>
+              <span class="year__place">{t.place}</span>
+              <span class="year__text muted">{t.text}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="muted world__text">Присутність в Україні, Польщі, Іспанії та ОАЕ дозволяє супроводжувати клієнтів у міжнародних угодах.</p>
+      </div>
+    </div>
+
+    <div class="strip" data-strip>
+      <div class="strip__bar">
+        <p class="caption">Житлові комплекси, з якими працює агентство</p>
+        <div class="strip__nav">
+          <button type="button" class="strip__btn" data-strip-back aria-label="Попередні комплекси"><Icon name="back" /></button>
+          <button type="button" class="strip__btn" data-strip-next aria-label="Наступні комплекси"><Icon name="next" /></button>
+        </div>
+      </div>
+      <ul class="strip__track" data-strip-track tabindex="0" aria-label="Житлові комплекси, гортайте вбік">
+        {COMPLEXES.map((c) => (
+          <li class="strip__item">
+            <figure>
+              <img src={`/img/${c.base}-480.webp`} srcset={`/img/${c.base}-480.webp 480w, /img/${c.base}-960.webp 960w`} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 72vw" width="480" height="360" alt={c.alt} loading="lazy" decoding="async" />
+              <figcaption><span class="strip__name">ЖК {c.name}</span><span class="caption">Візуалізація забудовника</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="investors__foot">
+      <a class="btn btn--primary" href={PHONE.href}><Icon name="phone" /><span>Консультація з інвестицій</span></a>
+      <ul class="flinks">
+        <li><FutureLink note={NOTE_SECTION}>Усі новобудови</FutureLink></li>
+        <li><FutureLink note={NOTE_SECTION}>Міжнародні інвестиції</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .investors__title { max-width: 24ch; margin-bottom: var(--s-7); }
+  .investors__grid { display: grid; gap: var(--s-7); }
+  .investors__new { min-width: 0; display: grid; gap: var(--s-5); align-content: start; }
+  .zero { display: grid; gap: var(--s-2); }
+  .zero__num { font: var(--fw-display) clamp(5rem, 2.6rem + 10vw, 11rem)/0.9 var(--font-display); letter-spacing: -0.04em; color: var(--color-primary); }
+  .zero__text { font: var(--fw-display) var(--fs-32)/1.15 var(--font-display); max-width: 20ch; }
+  .investors__text { max-width: 46ch; }
+
+  .strip { min-width: 0; margin-top: var(--s-7); }
+  .strip__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-3); }
+  .strip__nav { display: none; gap: var(--s-2); }
+  :global(.js) .strip__nav { display: flex; }
+  .strip__btn { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--color-text); border-radius: var(--radius); background: transparent; color: var(--color-text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .strip__btn:hover:not(:disabled) { background: var(--color-text); color: var(--color-bg); }
+  .strip__btn:disabled { border-color: var(--color-border); background: var(--color-surface); color: var(--color-text-muted); cursor: not-allowed; }
+  .strip__track { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: var(--s-3); }
+  .strip__item { scroll-snap-align: start; min-width: 0; }
+  .strip__item figure { margin: 0; display: grid; gap: var(--s-2); }
+  .strip__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .strip__item figcaption { display: grid; gap: 0; }
+  .strip__name { font-weight: var(--fw-strong); font-size: var(--fs-14); }
+  @media (min-width: 640px) { .strip__track { grid-auto-columns: calc((100% - var(--gap)) / 2); } }
+  @media (min-width: 1024px) { .strip__track { grid-auto-columns: calc((100% - 3 * var(--gap)) / 4); } }
+
+  .investors__world { display: grid; gap: var(--s-5); align-content: start; }
+  .world__title { font-size: var(--fs-32); }
+  .years { list-style: none; display: grid; border-top: 1px solid var(--color-border); }
+  .year { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-5); align-items: baseline; padding-block: var(--s-4); border-bottom: 1px solid var(--color-border); }
+  .year__num { grid-row: span 2; font: var(--fw-display) var(--fs-48)/1 var(--font-display); color: var(--color-primary); }
+  .year__place { font-weight: var(--fw-strong); }
+  .year__text { font-size: var(--fs-14); }
+  .world__text { max-width: 40ch; }
+
+  .investors__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--color-border); }
+
+  @media (min-width: 1024px) {
+    .investors__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .investors__new { grid-column: 1 / span 7; }
+    .investors__world { grid-column: 8 / span 5; padding-left: var(--s-6); border-left: 1px solid var(--color-border); }
+  }
+</style>
