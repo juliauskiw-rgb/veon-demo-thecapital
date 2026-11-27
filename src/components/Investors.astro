@@ -40,7 +40,7 @@ import { COMPLEXES, TIMELINE, PHONE, NOTE_SECTION } from "../data/home";
         {COMPLEXES.map((c) => (
           <li class="strip__item">
             <figure>
-              <img src={`/img/${c.base}-480.webp`} srcset={`/img/${c.base}-480.webp 480w, /img/${c.base}-960.webp 960w`} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 72vw" width="480" height="360" alt={c.alt} loading="lazy" decoding="async" />
+              <img src={`img/${c.base}-480.webp`} srcset={`img/${c.base}-480.webp 480w, img/${c.base}-960.webp 960w`} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 72vw" width="480" height="360" alt={c.alt} loading="lazy" decoding="async" />
               <figcaption><span class="strip__name">ЖК {c.name}</span><span class="caption">Візуалізація забудовника</span></figcaption>
             </figure>
           </li>
