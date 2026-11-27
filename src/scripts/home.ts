@@ -101,7 +101,7 @@ document.querySelectorAll<HTMLElement>(".lot[data-lot], .scale__dot[data-lot]").
 /* Manual strip of housing-complex renders (no autoplay) */
 document.querySelectorAll<HTMLElement>("[data-strip]").forEach((wrap) => {
   const track = wrap.querySelector<HTMLElement>("[data-strip-track]");
-  const before = wrap.querySelector<HTMLButtonElement>("[data-strip-before]");
+  const before = wrap.querySelector<HTMLButtonElement>("[data-strip-back]");
   const next = wrap.querySelector<HTMLButtonElement>("[data-strip-next]");
   if (!track || !before || !next) return;
   const step = () => (track.querySelector<HTMLElement>("li")?.offsetWidth ?? 300) + 24;
